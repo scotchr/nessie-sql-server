@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-plugins { id("nessie-conventions-java17") }
+plugins { id("nessie-conventions-java21") }
 
 publishingHelper { mavenName = "Nessie - GC - JDBC live-contents-set persistence" }
 
@@ -32,6 +32,7 @@ dependencies {
   implementation(libs.agroal.pool)
   implementation(libs.postgresql)
   implementation(libs.mariadb.java.client)
+  implementation(libs.mssql.jdbc)
   implementation(libs.h2)
 
   implementation(libs.slf4j.api)
@@ -65,6 +66,7 @@ dependencies {
   intTestImplementation("org.testcontainers:testcontainers-postgresql")
   intTestImplementation("org.testcontainers:testcontainers-mariadb")
   intTestImplementation("org.testcontainers:testcontainers-mysql")
+  intTestImplementation("org.testcontainers:testcontainers-mssqlserver")
   intTestRuntimeOnly(libs.docker.java.api)
   intTestImplementation(project(":nessie-container-spec-helper"))
   intTestCompileOnly(project(":nessie-immutables-std"))
