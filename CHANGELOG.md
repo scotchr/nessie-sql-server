@@ -14,6 +14,8 @@ as necessary. Empty sections will not end in the release notes.
 
 ### New Features
 
+- JDBC2 version store: experimental support for **Microsoft SQL Server** (`jdbc:sqlserver://` URLs). The Nessie server, Server Admin tool, and GC tool ship the Microsoft JDBC driver and the Quarkus SQL Server datasource extension, configured via `quarkus.datasource.mssql.*`.
+
 ### Changes
 
 ### Deprecations
@@ -21,6 +23,31 @@ as necessary. Empty sections will not end in the release notes.
 ### Fixes
 
 ### Commits
+
+## [0.110.2] Release (2026-12-18)
+
+### Breaking changes
+
+- Java 21 is now required for all Nessie artifacts except the client-facing ones (`nessie-client`,
+  `nessie-model` and `nessie-client-testextension`) and the test extensions that run an in-memory
+  Nessie server (`nessie-jaxrs-testextension`, `nessie-versioned-storage-testextension` and
+  `nessie-versioned-storage-inmemory-tests`, including their dependencies), which still support
+  Java 17. Java 21 is also required for the Nessie CLI and GC tool jars.
+
+### Changes
+
+- Spark SQL extensions now bundle Nessie client 0.108.8, the version that Iceberg 1.12.0 uses.
+
+### Fixes
+
+- GC: `--cutoff` reference name patterns containing a top-level alternation now match whole
+  reference names. Previously `dev|qa` also matched references starting with `dev` or ending with
+  `qa`, for example `devops`, which then got that cutoff policy instead of the default one. Review
+  such patterns before upgrading: references that relied on the partial match now use the default
+  cutoff policy.
+- The Spark SQL extensions for Spark 4.0 and 4.1 now support SQL functions. Before this fix,
+  `CREATE FUNCTION ... RETURN` and calls to stored SQL functions failed with `AbstractMethodError`.
+  On Spark 4.1, query parameters of `SparkSession.sql` now reach Spark's parser.
 
 ## [0.110.0] Release (2026-11-06)
 
@@ -1277,7 +1304,8 @@ as necessary. Empty sections will not end in the release notes.
 - Tests: Make `ITCassandraBackendFactory` less flaky (#7186)
 - IntelliJ: Exclude some more directories from indexing (#7181)
 
-[Unreleased]: https://github.com/projectnessie/nessie/compare/nessie-0.110.0...HEAD
+[Unreleased]: https://github.com/projectnessie/nessie/compare/nessie-0.110.2...HEAD
+[0.110.2]: https://github.com/projectnessie/nessie/compare/nessie-0.110.0...nessie-0.110.2
 [0.110.0]: https://github.com/projectnessie/nessie/compare/nessie-0.109.0...nessie-0.110.0
 [0.109.0]: https://github.com/projectnessie/nessie/compare/nessie-0.108.8...nessie-0.109.0
 [0.108.8]: https://github.com/projectnessie/nessie/compare/nessie-0.108.4...nessie-0.108.8
